@@ -3,22 +3,33 @@
 // Тема: Второй закон Ньютона.
 
 #include <iostream>
+#include <clocale>
 using namespace std;
 
-// Расчётная функция: F = m * a
+// 1. Сила: F = m * a
 double force(double m, double a) {
     return m * a;
+}
+
+// 2. Ускорение: a = F / m
+double acceleration(double F, double m) {
+    if (m == 0) {
+        cout << "Ошибка: масса не может быть равна нулю.\n";
+        return 0;
+    }
+    return F / m;
 }
 
 int main() {
     setlocale(LC_ALL, "Russian");
 
     int choice;
-    double m, a;
+    double m, a, F;
 
     do {
         cout << "\n=== Вариант 23: Второй закон Ньютона ===\n";
         cout << "1. Найти силу (F = m * a)\n";
+        cout << "2. Найти ускорение (a = F / m)\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
@@ -31,6 +42,16 @@ int main() {
             }
             else {
                 cout << "Сила F = " << force(m, a) << " Н\n";
+            }
+        }
+        else if (choice == 2) {
+            cout << "Введите силу F и массу m: ";
+            cin >> F >> m;
+            if (m == 0) {
+                cout << "Ошибка: масса не может быть равна нулю.\n";
+            }
+            else {
+                cout << "Ускорение a = " << acceleration(F, m) << " м/с^2\n";
             }
         }
         else if (choice == 0) {
