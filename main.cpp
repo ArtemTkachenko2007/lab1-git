@@ -11,13 +11,17 @@ using namespace std;
 
 // 1. Сила: F = m * a
 double force(double m, double a) {
+    if (m <= 0) {
+        cout << "Ошибка: масса должна быть больше нуля.\n";
+        return 0;
+    }
     return m * a;
 }
 
 // 2. Ускорение: a = F / m
 double acceleration(double F, double m) {
-    if (m == 0) {
-        cout << "Ошибка: масса не может быть равна нулю.\n";
+    if (m <= 0) {
+        cout << "Ошибка: масса должна быть больше нуля.\n";
         return 0;
     }
     return F / m;
@@ -47,40 +51,30 @@ int main() {
         cout << "Выберите пункт: ";
         cin >> choice;
 
-        if (choice == 1) {
+        switch (choice) {
+        case 1:
             cout << "Введите массу m (кг) и ускорение a (м/с^2): ";
             cin >> m >> a;
-            if (m < 0 || a < 0) {
-                cout << "Ошибка: значения не могут быть отрицательными.\n";
-            }
-            else {
-                cout << "Сила F = " << force(m, a) << " Н\n";
-            }
-        }
-        else if (choice == 2) {
+            cout << "Сила F = " << force(m, a) << " Н\n";
+            break;
+
+        case 2:
             cout << "Введите силу F (Н) и массу m (кг): ";
             cin >> F >> m;
-            if (m == 0) {
-                cout << "Ошибка: масса не может быть равна нулю.\n";
-            }
-            else {
-                cout << "Ускорение a = " << acceleration(F, m) << " м/с^2\n";
-            }
-        }
-        else if (choice == 3) {
+            cout << "Ускорение a = " << acceleration(F, m) << " м/с^2\n";
+            break;
+
+        case 3:
             cout << "Введите силу F (Н) и ускорение a (м/с^2): ";
             cin >> F >> a;
-            if (a == 0) {
-                cout << "Ошибка: ускорение не может быть равно нулю.\n";
-            }
-            else {
-                cout << "Масса m = " << mass(F, a) << " кг\n";
-            }
-        }
-        else if (choice == 0) {
+            cout << "Масса m = " << mass(F, a) << " кг\n";
+            break;
+
+        case 0:
             cout << "Выход.\n";
-        }
-        else {
+            break;
+
+        default:
             cout << "Нет такого пункта.\n";
         }
     } while (choice != 0);
